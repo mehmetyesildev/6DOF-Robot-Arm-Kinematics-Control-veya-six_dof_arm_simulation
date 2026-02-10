@@ -1,0 +1,4 @@
+named_joint_states:
+  robot_arm:
+    # JKL1'den JKL5'e kadar tüm eklemleri (5 eksen) sıfır pozisyonunda tanımlar.
+    home: [0.0, 0.0, 0.0, 0.0, 0.0]

@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: robot_kol
+    relative_path: urdf/robot_kol.urdf.xacro
+    xacro_args: ""
+  SRDF:
+    relative_path: config/robot_kol.srdf
+  CONFIG:
+    author_name: can1999mehmet42@hotmail.com
+    author_email: can1999mehmet42@hotmail.com
+    generated_timestamp: 1759150599

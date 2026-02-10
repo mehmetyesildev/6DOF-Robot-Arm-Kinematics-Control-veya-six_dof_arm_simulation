@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<robot name="robot_kol">
+
+    <link name="base_link">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="1.46872860183279" />
+            <inertia ixx="0.337078234151496" ixy="0.000400956172161471" ixz="0.000153729345332478" iyy="0.323323767647255" iyz="-0.00436480886180004" izz="0.0204387896128557" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.1 0.1 0.1"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.1 0.1 0.1"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <gazebo reference="base_link">
+        <static>true</static>
+    </gazebo>
+
+    <link name="LKL1">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.107409280317998" />
+            <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL1" type="revolute">
+        <origin xyz="-0.119911595296941 0 1.2673449974201" rpy="0 0 1.5707963267949" />
+        <parent link="base_link" />
+        <child link="LKL1" />
+        <axis xyz="0 -0.950178193313767 -0.311707235961865" />
+        <limit lower="-4.18719" upper="-1.045605" effort="17000" velocity="45" />
+    </joint>
+
+    <link name="LKL2">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.103899926184644" />
+            <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL2" type="revolute">
+        <origin xyz="-0.0300007513110643 0.0481697030691494 0.0312158251163472" rpy="0 0 0" />
+        <parent link="LKL1" />
+        <child link="LKL2" />
+        <axis xyz="-1 0 0" />
+        <limit lower="-1.57079" upper="0.0" effort="17000" velocity="45" />
+    </joint>
+
+    <link name="LKL3">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.107409280317999" />
+            <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL3" type="revolute">
+        <origin xyz="0.031249999999998 0.169784227080098 0.040963865943201" rpy="0 0 0" />
+        <parent link="LKL2" />
+        <child link="LKL3" />
+        <axis xyz="0 0.950178193313769 0.311707235961858" />
+        <limit lower="-2.61798" upper="-0.523599" effort="17000" velocity="45" />
+    </joint>
+
+    <link name="LKL4">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.1039" />
+            <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="0.03 0.03 0.03"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL4" type="revolute">
+        <origin xyz="-0.0334999999999988 0.0481697030691741 0.0312158251163501" rpy="0 0 0" />
+        <parent link="LKL3" />
+        <child link="LKL4" />
+        <axis xyz="1 0 0" />
+        <limit lower="0.0" upper="1.57079" effort="17000" velocity="45" />
+    </joint>
+
+    <link name="LKL5">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.012475" />
+            <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL5" type="revolute">
+        <origin xyz="0.03075 0.14175 0.031769" rpy="0 0 0" />
+        <parent link="LKL4" />
+        <child link="LKL5" />
+        <axis xyz="0 0.95018 0.31171"/>
+        <limit lower="-1.0472" upper="1.0472" effort="17000" velocity="45" />
+    </joint>
+
+    <link name="LKL5_dummy" >
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.000012475" />
+            <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+            <material name="">
+                <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL5_dummy_joint" type="revolute">
+        <origin xyz="0 0.02 0" rpy="0 0 0" />
+        <parent link="LKL5" />
+        <child link="LKL5_dummy" />
+        <axis xyz="1 0 0" />
+        <limit lower="-3.14" upper="3.14" effort="17000" velocity="45" />
+    </joint>
+    
+    <gazebo>
+        <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+        <robotNamespace>/</robotNamespace>
+        </plugin>
+    </gazebo>
+
+    #####################################################################################
+    # TRANSMISSIONS GÜNCELLEMESİ: ACTUATOR'LARA hardwareInterface Eklendi
+    #####################################################################################
+    -->
+    <transmission name="JKL1_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL1">
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="JKL1_motor">
+            <!-- EKLEME: Actuator arayüzü -->
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+     <transmission name="JKL2_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL2">
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="JKL2_motor">
+            <!-- EKLEME: Actuator arayüzü -->
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+     <transmission name="JKL3_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL3">
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="JKL3_motor">
+            <!-- EKLEME: Actuator arayüzü -->
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+     <transmission name="JKL4_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL4">
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="JKL4_motor">
+            <!-- EKLEME: Actuator arayüzü -->
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+     <transmission name="JKL5_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL5">
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="JKL5_motor">
+            <!-- EKLEME: Actuator arayüzü -->
+            <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+            <mechanicalReduction>1</mechanicalReduction>
+        </actuator>
+    </transmission>
+
+    <!-- JKL5_dummy_joint için bir transmission eklemeye gerek yoktur,
+         çünkü bu eklemin ROS Control tarafından hareket ettirilmesi amaçlanmamıştır. -->
+
+<!--
+###################################################################################################################################################
+###################################################################################################################################################
+###################################################        GAZEMBO ELEMENTS        #################################################################
+###################################################################################################################################################
+###################################################################################################################################################
+-->
+<!-- GAZEMBO ELEMENTS ve TRANSMISSIONS arasındaki yorum satırları kaldırıldı. -->
+
+</robot>
+

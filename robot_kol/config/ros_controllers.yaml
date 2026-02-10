@@ -1,0 +1,9 @@
+# config/ros_controllers.yaml dosyasına eklenecek kısım
+
+gazebo_ros_control:
+  pid_gains:
+    JKL1: {p: 100, i: 0.01, d: 10.0}
+    JKL2: {p: 100, i: 0.01, d: 10.0}
+    JKL3: {p: 100, i: 0.01, d: 10.0}
+    JKL4: {p: 100, i: 0.01, d: 10.0}
+    JKL5: {p: 100, i: 0.01, d: 10.0}

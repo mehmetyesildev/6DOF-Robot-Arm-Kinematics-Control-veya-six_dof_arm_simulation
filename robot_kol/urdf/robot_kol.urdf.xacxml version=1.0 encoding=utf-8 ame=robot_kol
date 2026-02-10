@@ -1,0 +1,256 @@
+a robotun tabanını dünyaya sabitlemesi talimatı verilir. -->
+    <gazebo>
+        <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+            <robotNamespace>/</robotNamespace>
+        </plugin>
+    </gazebo>
+
+    <!--
+    =================================================
+    BASE LINK - TABAN BAĞLANTISI (STATİK YAPILDI)
+    =================================================
+    -->
+    <link name="base_link">
+        <inertial>
+            <!-- Orijinal kütle ve eylemsizlik değerleri korundu -->
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="1.46872860183279" />
+            <inertia ixx="0.337" ixy="0.0" ixz="0.0" iyy="0.323" iyz="0.0" izz="0.020" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.1 0.1 0.1"/></geometry>
+            <material name="Silver"><color rgba="0.78 0.76 0.74 1" /></material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.1 0.1 0.1"/></geometry>
+        </collision>
+    </link>
+
+    <!-- KRİTİK DÜZELTME: base_link'i yere sabitlemek için static=true etiketi. -->
+    <gazebo reference="base_link">
+        <static>true</static>
+        <material>Gazebo/Silver</material>
+    </gazebo>
+
+    <!--
+    =================================================
+    LINK 1 (LKL1) VE JOINT 1 (JKL1)
+    =================================================
+    -->
+    <link name="LKL1">
+        <inertial>
+            <!-- Eylemsizlik hatasını önlemek için non-zero minimum değerler eklendi -->
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.1074" />
+            <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+            <material name="Silver"><color rgba="0.78 0.76 0.74 1" /></material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL1" type="revolute">
+        <origin xyz="-0.1199 0 1.2673" rpy="0 0 1.57079" />
+        <parent link="base_link" />
+        <child link="LKL1" />
+        <axis xyz="0 -0.9501 -0.3117" />
+        <limit lower="-4.187" upper="-1.045" effort="17000" velocity="45" />
+    </joint>
+
+    <gazebo reference="LKL1">
+        <material>Gazebo/Silver</material>
+    </gazebo>
+
+    <!--
+    =================================================
+    LINK 2 (LKL2) VE JOINT 2 (JKL2)
+    =================================================
+    -->
+    <link name="LKL2">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.1038" />
+            <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+            <material name="Silver"><color rgba="0.78 0.76 0.74 1" /></material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL2" type="revolute">
+        <origin xyz="-0.0300 0.0481 0.0312" rpy="0 0 0" />
+        <parent link="LKL1" />
+        <child link="LKL2" />
+        <axis xyz="-1 0 0" />
+        <limit lower="-1.5707" upper="0.0" effort="17000" velocity="45" />
+    </joint>
+
+    <gazebo reference="LKL2">
+        <material>Gazebo/Silver</material>
+    </gazebo>
+
+    <!--
+    =================================================
+    LINK 3 (LKL3) VE JOINT 3 (JKL3)
+    =================================================
+    -->
+    <link name="LKL3">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.1074" />
+            <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+            <material name="Silver"><color rgba="0.78 0.76 0.74 1" /></material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL3" type="revolute">
+        <origin xyz="0.0312 0.1697 0.0409" rpy="0 0 0" />
+        <parent link="LKL2" />
+        <child link="LKL3" />
+        <axis xyz="0 0.9501 0.3117" />
+        <limit lower="-2.617" upper="-0.523" effort="17000" velocity="45" />
+    </joint>
+
+    <gazebo reference="LKL3">
+        <material>Gazebo/Silver</material>
+    </gazebo>
+
+    <link name="LKL4">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.1039" />
+            <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+            <material name="Silver"><color rgba="0.78 0.76 0.74 1" /></material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><box size="0.03 0.03 0.03"/></geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL4" type="revolute">
+        <origin xyz="-0.0334 0.0481 0.0312" rpy="0 0 0" />
+        <parent link="LKL3" />
+        <child link="LKL4" />
+        <axis xyz="1 0 0" />
+        <limit lower="0.0" upper="1.5707" effort="17000" velocity="45" />
+    </joint>
+
+    <gazebo reference="LKL4">
+        <material>Gazebo/Silver</material>
+    </gazebo>
+
+    <link name="LKL5">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.012475" />
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><sphere radius="0.01"/></geometry>
+            <material name="Silver"><color rgba="0.78 0.76 0.74 1" /></material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><sphere radius="0.01"/></geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL5" type="revolute">
+        <origin xyz="0.0307 0.1417 0.0317" rpy="0 0 0" />
+        <parent link="LKL4" />
+        <child link="LKL5" />
+        <axis xyz="0 0.9501 0.3117"/>
+        <limit lower="-1.0472" upper="1.0472" effort="17000" velocity="45" />
+    </joint>
+
+    <gazebo reference="LKL5">
+        <material>Gazebo/Silver</material>
+    </gazebo>
+
+    <!-- Dummy Link and Joint (Hareket için) -->
+    <link name="LKL5_dummy">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <mass value="0.00001" />
+            <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><sphere radius="0.005"/></geometry>
+            <material name="Red"><color rgba="1.0 0.0 0.0 1" /></material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry><sphere radius="0.005"/></geometry>
+        </collision>
+    </link>
+
+    <joint name="JKL5_dummy_joint" type="revolute">
+        <origin xyz="0 0.02 0" rpy="0 0 0" />
+        <parent link="LKL5" />
+        <child link="LKL5_dummy" />
+        <axis xyz="1 0 0" />
+        <limit lower="-3.14" upper="3.14" effort="17000" velocity="45" />
+    </joint>
+
+    <gazebo reference="LKL5_dummy">
+        <material>Gazebo/Red</material>
+    </gazebo>
+
+
+    <transmission name="JKL1_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL1"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface></joint>
+        <actuator name="JKL1_motor"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface><mechanicalReduction>1</mechanicalReduction></actuator>
+    </transmission>
+    <transmission name="JKL2_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL2"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface></joint>
+        <actuator name="JKL2_motor"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface><mechanicalReduction>1</mechanicalReduction></actuator>
+    </transmission>
+    <transmission name="JKL3_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL3"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface></joint>
+        <actuator name="JKL3_motor"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface><mechanicalReduction>1</mechanicalReduction></actuator>
+    </transmission>
+    <transmission name="JKL4_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL4"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface></joint>
+        <actuator name="JKL4_motor"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface><mechanicalReduction>1</mechanicalReduction></actuator>
+    </transmission>
+    <transmission name="JKL5_tran">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="JKL5"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface></joint>
+        <actuator name="JKL5_motor"><hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface><mechanicalReduction>1</mechanicalReduction></actuator>
+    </transmission>
+
+</robot>
+

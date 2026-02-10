@@ -1,0 +1,23 @@
+<launch>
+
+  <arg name="model" default="$(find robot_kol)/urdf/robot_kol.urdf.xacro"/>
+  <param name="robot_description" command="$(find xacro)/xacro --inorder $(arg model)" />
+
+  <arg name="use_gui" default="false" />
+  
+  <arg name="use_rviz" default="true" />
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" unless="$(arg use_gui)">
+    </node>
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" if="$(arg use_gui)">
+    </node>
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" respawn="true" output="screen" />
+
+  <node name="soru6_node" pkg="robot_kol" type="soru6_node" output="screen"/>
+
+  <include file="$(find robot_kol_moveit_config)/launch/moveit_rviz.launch" if="$(arg use_rviz)">
+    <arg name="rviz_config" value="$(find robot_kol_moveit_config)/launch/moveit.rviz"/>
+    <arg name="debug" value="false"/> </include>
+
+</launch>

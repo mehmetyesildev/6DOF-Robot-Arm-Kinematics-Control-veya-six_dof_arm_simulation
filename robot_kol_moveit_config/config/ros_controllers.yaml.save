@@ -1,0 +1,64 @@
+# Simülasyon Ayarları
+moveit_sim_hw_interface:
+  joint_model_group: robot_arm  # Doğru MoveIt! grubu adı
+  joint_model_group_pose: home 
+
+# Kontrol Döngüsü Ayarları
+generic_hw_control_loop:
+  loop_hz: 300
+  cycle_time_error_threshold: 0.01
+
+# Donanım Arayüzü Ayarları
+hardware_interface:
+  joints:
+    - JKL1
+    - JKL2
+    - JKL3
+    - JKL4
+    - JKL5  # 5 adet hareketli eklem
+  sim_control_mode: 1 # 1 = Velocity (MoveIt! için uygun)
+
+# 1. Ortak Durum Kontrolcüsü (Başarıyla Yüklendi, ancak tam tanımını koruyalım)
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 50
+
+# 2. KRİTİK EKSİK TANIM: MoveIt!'in kullanacağı yörünge kontrolcüsü
+robot_arm_controller:
+  type: position_controllers/JointTrajectoryController # Gazebo'da çalışması için gerekli tip
+  joints:
+    - JKL1
+    - JKL2
+    - JKL3
+    - JKL4
+    - JKL5
+  # Yörünge kısıtlamaları (isteğe bağlı, ancak hata almamak için eklenmeli)
+  constraints:
+    goal_time: 0.6
+    stopped_velocity_tolerance: 0.05
+    JKL1: {trajectory: 0.1, goal: 0.1}
+    JKL2: {trajectory: 0.1, goal: 0.1}
+    JKL3: {trajectory: 0.1, goal: 0.1}
+    JKL4: {trajectory: 0.1, goal: 0.1}
+    JKL5: {trajectory: 0.1, goal: 0.1}
+
+# MoveIt! Entegrasyonu için kontrolcü listesi
+controller_list:
+  - name: robot_arm_controller
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints:
+      - JKL1
+      - JKL2
+      - JKL3
+      - JKL4
+      - JKL5
+gazebo_ros_control:
+  pid_gains:
+    JKL1: {p: 40.0, i: 0.01, d: 8.0}
+    JKL2: {p: 40.0, i: 0.01, d: 8.0}
+    JKL3: {p: 40.0, i: 0.01, d: 50}
+    JKL4: {p: 40.0, i: 0.01, d: 5.0}
+    JKL5: {p: 40.0, i: 0.01, d: 5.0}
+    JKL5_dummy_joint: {p: 10.0, i: 0.0, d: 1.0}

@@ -1,0 +1,12 @@
+controller_list:
+  - name: fake_robot_arm_controller
+    type: $(arg fake_execution_type)
+    joints:
+      - JKL1
+      - JKL2
+      - JKL3
+      - JKL4
+      - JKL5
+initial:  # Define initial robot poses.
+  - group: robot_arm
+    pose: home

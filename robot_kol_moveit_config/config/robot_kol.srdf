@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<robot name="robot_kol">
+
+    <group name="robot_arm">
+        <chain base_link="base_link" tip_link="LKL5_dummy" />
+    </group>
+
+    <end_effector name="LKL5_end_effector" parent_link="LKL5_dummy" group="robot_arm" />
+
+
+    <passive_joint name="JKL5_dummy_joint" />
+    <disable_collisions link1="LKL5" link2="LKL5_dummy" reason="Adjacent" />
+    </robot>

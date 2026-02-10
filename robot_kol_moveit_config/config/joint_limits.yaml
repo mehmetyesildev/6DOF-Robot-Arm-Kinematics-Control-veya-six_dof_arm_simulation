@@ -1,0 +1,55 @@
+# Joint limits for the robot_kol robot
+robot_kol:
+  # Joint JKL1
+  JKL1:
+    has_velocity_limits: true
+    max_velocity: 45
+    has_acceleration_limits: false
+    max_acceleration: 0 # Genellikle 0.5-1.0 civarı olabilir
+    max_position: -1.045605 # URDF'inizdeki upper limit ile eşleşti
+    min_position: -4.18719  # URDF'inizdeki lower limit ile eşleşti
+
+  # Joint JKL2
+  JKL2:
+    has_velocity_limits: true
+    max_velocity: 45
+    has_acceleration_limits: false
+    max_acceleration: 0
+    max_position: 0.0     # URDF'inizdeki upper limit ile eşleşti
+    min_position: -1.57079 # URDF'inizdeki lower limit ile eşleşti
+
+  # Joint JKL3
+  JKL3:
+    has_velocity_limits: true
+    max_velocity: 45
+    has_acceleration_limits: false
+    max_acceleration: 0
+    max_position: -0.523599 # URDF'inizdeki upper limit ile eşleşti
+    min_position: -2.61798  # URDF'inizdeki lower limit ile eşleşti
+
+  # Joint JKL4
+  JKL4:
+    has_velocity_limits: true
+    max_velocity: 45
+    has_acceleration_limits: false
+    max_acceleration: 0
+    max_position: 1.57079 # URDF'inizdeki upper limit ile eşleşti
+    min_position: 0.0     # URDF'inizdeki lower limit ile eşleşti
+
+  # Joint JKL5
+  JKL5:
+    has_velocity_limits: true
+    max_velocity: 45
+    has_acceleration_limits: false
+    max_acceleration: 0
+    max_position: 1.0472  # URDF'inizdeki upper limit ile eşleşti
+    min_position: -1.0472 # URDF'inizdeki lower limit ile eşleşti
+
+  # JKL5_dummy_joint (Bu zaten genis oldugu icin degisiklik yapmadik)
+  JKL5_dummy_joint:
+    has_velocity_limits: true
+    max_velocity: 45
+    has_acceleration_limits: false
+    max_acceleration: 0
+    max_position: 3.14
+    min_position: -3.14

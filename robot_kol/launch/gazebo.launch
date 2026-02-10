@@ -1,0 +1,32 @@
+<launch>
+
+    <param name="use_sim_time" value="true" />
+
+    <param name="robot_description" command="$(find xacro)/xacro --inorder $(find robot_kol)/urdf/robot_kol.urdf.xacro" />
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch" />
+
+    <node name="tf_footprint_base" pkg="tf" type="static_transform_publisher" args="0 0 0 0 0 0 base_link base_footprint 40" />
+    <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model" args="-param robot_description -urdf -model robot_kol" output="screen" />
+    <node name="fake_joint_calibration" pkg="rostopic" type="rostopic" args="pub /calibrated std_msgs/Bool true" />
+
+    <rosparam file="$(find robot_kol_moveit_config)/config/ros_controllers.yaml" command="load"/>
+
+         Başlangıç pozisyonunu (home) yükleyen MoveIt parametreleri doğrudan
+         'controller_spawner' düğümüne eklendi. -->
+    <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen"
+        args="robot_arm_controller joint_state_controller"
+        >
+        <rosparam>
+            moveit_sim_hw_interface:
+              # Bu, MoveIt'teki Planning Group isminiz olmalıdır (Varsayım: robot_arm)
+              joint_model_group: robot_arm
+              # Bu, MoveIt'teki kaydedilmiş "home" pozisyonunun ismidir
+              joint_model_group_pose: home
+        </rosparam>
+    </node>
+
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" respawn="false" output="screen">
+        <param name="publish_frequency" value="50.0"/>
+    </node>
+</launch>

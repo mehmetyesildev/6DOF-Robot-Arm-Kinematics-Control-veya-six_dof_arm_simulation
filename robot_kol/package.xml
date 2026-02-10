@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>six_dof_arm_simulation</name>
+  <version>1.0.0</version>
+  <description>
+    ROS implementation for a 6-DOF robotic arm simulation. 
+    Includes kinematic control logic, MoveIt path planning integration, 
+    and Gazebo physics environment configuration.
+  </description>
+  
+  <author email="can1999mehmet42@hotmail.com">Mehmet Yeşil</author>
+  <maintainer email="can1999mehmet42@hotmail.com">Mehmet Yeşil</maintainer>
+  
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>roslaunch</build_depend>
+  <build_depend>xacro</build_depend>
+  <build_depend>robot_state_publisher</build_depend>
+  <build_depend>joint_state_publisher</build_depend>
+  <build_depend>moveit_ros_planning_interface</build_depend>
+  <build_depend>moveit_core</build_depend>
+  <build_depend>moveit_planners_ompl</build_depend>
+  <build_depend>controller_manager</build_depend>
+  <build_depend>tf2_eigen</build_depend>
+  <build_depend>tf2_geometry_msgs</build_depend>
+
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>moveit_ros_planning_interface</exec_depend>
+  <exec_depend>moveit_core</exec_depend>
+  <exec_depend>moveit_planners_ompl</exec_depend>
+  <exec_depend>moveit_fake_controller_manager</exec_depend>
+  <exec_depend>moveit_simple_controller_manager</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>hardware_interface</exec_depend>
+  <exec_depend>position_controllers</exec_depend>
+  <exec_depend>gazebo_ros_pkgs</exec_depend>
+  <exec_depend>gazebo</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+
+  <export>
+    <architecture_independent />
+  </export>
+</package>
